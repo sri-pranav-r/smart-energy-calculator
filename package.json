@@ -1,0 +1,24 @@
+{
+    "name":  "smart-energy-calculator",
+    "version":  "1.0.0",
+    "description":  "A smart energy calculator web app with appliance usage analysis and weather-based prediction.",
+    "main":  "server.js",
+    "scripts":  {
+                    "start":  "node server.js",
+                    "build:c":  "gcc SmartEnergy.c -o SmartEnergy.exe"
+                },
+    "keywords":  [
+                     "energy",
+                     "calculator",
+                     "weather",
+                     "open-meteo",
+                     "c",
+                     "express"
+                 ],
+    "author":  "",
+    "license":  "MIT",
+    "dependencies":  {
+                         "cors":  "^2.8.6",
+                         "express":  "^5.2.1"
+                     }
+}

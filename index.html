@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Energy Monitor</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- GOOGLE FONT -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar">
+
+        <div class="logo">
+
+            <i class="fa-solid fa-bolt"></i>
+
+            <h2>Smart Energy</h2>
+
+        </div>
+
+        <ul class="menu">
+
+            <li class="active"
+                id="dashboardTab">
+
+                <i class="fa-solid fa-chart-line"></i>
+                Dashboard
+
+            </li>
+
+            <li id="analyticsTab">
+
+                <i class="fa-solid fa-chart-pie"></i>
+                Analytics
+
+            </li>
+
+            <li id="suggestionsTab">
+
+                <i class="fa-solid fa-lightbulb"></i>
+                Suggestions
+
+            </li>
+
+        </ul>
+
+        <div class="green-box">
+
+            <h3>🌿 Go Green!</h3>
+
+            <p>
+                Small changes today lead to
+                a better tomorrow.
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- MAIN CONTENT -->
+
+    <div class="main-content">
+
+        <!-- TOPBAR -->
+
+        <div class="topbar">
+
+            <h1>Smart Energy Dashboard</h1>
+
+        </div>
+
+        <!-- ========================= -->
+        <!-- DASHBOARD SECTION -->
+        <!-- ========================= -->
+
+        <div id="dashboardSection">
+
+            <!-- KPI CARDS -->
+
+            <div class="cards">
+
+                <!-- CARD 1 -->
+
+                <div class="card">
+
+                    <div class="card-icon blue">
+
+                        <i class="fa-solid fa-bolt"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h3>Total Daily Energy</h3>
+
+                        <h2 id="dailyEnergy">
+                            0 kWh
+                        </h2>
+
+                    </div>
+
+                </div>
+
+                <!-- CARD 2 -->
+
+                <div class="card">
+
+                    <div class="card-icon green">
+
+                        <i class="fa-solid fa-calendar"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h3>Monthly Energy</h3>
+
+                        <h2 id="monthlyEnergy">
+                            0 kWh
+                        </h2>
+
+                    </div>
+
+                </div>
+
+                <!-- CARD 3 -->
+
+                <div class="card">
+
+                    <div class="card-icon orange">
+
+                        <i class="fa-solid fa-wallet"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h3>Estimated Bill</h3>
+
+                        <h2 id="bill">
+                            ₹0
+                        </h2>
+
+                    </div>
+
+                </div>
+
+                <!-- CARD 4 -->
+
+                <div class="card">
+
+                    <div class="card-icon purple">
+
+                        <i class="fa-solid fa-gauge-high"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h3>Efficiency Score</h3>
+
+                        <h2 id="efficiency">
+                            --
+                        </h2>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- ADD APPLIANCE FORM -->
+
+            <div class="form-section">
+
+                <h2>Add Appliance</h2>
+
+                <div class="form-panel">
+
+                    <div class="form-panel-header">
+
+                        <i class="fa-solid fa-plug"></i>
+
+                        <div>
+
+                            <h3>Appliance Info</h3>
+
+                            <p>Choose the appliance and enter its daily usage.</p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-grid">
+
+                        <div class="field-group">
+
+                            <label for="name">Appliance</label>
+
+                            <select id="name">
+                     
+                                <option value="" selected disabled>
+                                    Select appliance
+                                </option>
+
+                                <option value="ac">Air Conditioner</option>
+
+                                <option value="fan">Ceiling Fan</option>
+
+                                <option value="cooler">Air Cooler</option>
+
+                                <option value="fridge">Refrigerator</option>
+
+                                <option value="tv">Television</option>
+
+                                <option value="geyser">Geyser</option>
+
+                                <option value="lights">Lights</option>
+
+                                <option value="laptop">Laptop</option>
+
+                                <option value="desktop">Desktop Computer</option>
+
+                                <option value="washingmachine">Washing Machine</option>
+
+                                <option value="microwave">Microwave Oven</option>
+
+                                <option value="induction">Induction Stove</option>
+
+                                <option value="mixer">Mixer Grinder</option>
+
+                                <option value="waterpurifier">Water Purifier</option>
+
+                                <option value="router">WiFi Router</option>
+
+                                <option value="charger">Mobile Charger</option>
+
+                                <option value="dishwasher">Dishwasher</option>
+
+                                <option value="pump">Water Pump</option>
+
+                                <option value="iron">Electric Iron</option>
+
+                                <option value="custom">Custom appliance</option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="field-group custom-appliance-field"
+                             id="customApplianceField">
+
+                            <label for="customName">Custom Name</label>
+
+                            <input type="text"
+                                   id="customName"
+                                   placeholder="Appliance name">
+
+                        </div>
+
+                        <div class="field-group">
+
+                            <label for="power">Power Rating</label>
+
+                            <input type="number"
+                                   id="power"
+                                   placeholder="Watts">
+
+                        </div>
+
+                        <div class="field-group">
+
+                            <label for="hours">Daily Usage</label>
+
+                            <input type="number"
+                                   id="hours"
+                                   placeholder="Hours per day">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="form-panel state-panel">
+
+                    <div class="form-panel-header">
+
+                        <i class="fa-solid fa-location-dot"></i>
+
+                        <div>
+
+                            <h3>State Context</h3>
+
+                            <p>Used for weather-based energy prediction.</p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="field-group">
+
+                        <label for="city">State</label>
+
+                        <select id="city">
+
+                            <option value="Bengaluru" selected>Karnataka</option>
+
+                            <option value="Chennai">Tamil Nadu</option>
+
+                            <option value="Hyderabad">Telangana</option>
+
+                            <option value="Mumbai">Maharashtra</option>
+
+                            <option value="Delhi">Delhi</option>
+
+                            <option value="Kolkata">West Bengal</option>
+
+                            <option value="Jaipur">Rajasthan</option>
+
+                            <option value="Lucknow">Uttar Pradesh</option>
+
+                            <option value="Ahmedabad">Gujarat</option>
+
+                            <option value="Kochi">Kerala</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+
+                    <button onclick="addAppliance()">
+
+                        Add Appliance
+
+                    </button>
+
+                    <button onclick="calculateEnergy()">
+
+                        Calculate Energy
+
+                    </button>
+
+                </div>
+
+                <div id="formMessage"
+                     class="form-message">
+                    Add an appliance to begin calculating your energy usage.
+                </div>
+
+            </div>
+
+            <div class="card ai-status-card">
+
+                <div class="card-icon red">
+
+                    <i class="fa-solid fa-robot"></i>
+
+                </div>
+
+                <div class="ai-status-copy">
+
+                    <h3>AI Status</h3>
+
+                    <h2 id="aiStatus">
+                        Active
+                    </h2>
+
+                </div>
+
+                <div class="ai-status-emoji"
+                     id="aiStatusEmoji">
+                    ⚡
+                </div>
+
+            </div>
+
+            <!-- OUTPUT SECTION -->
+
+            <div class="output-section">
+
+                <h2>Energy Report</h2>
+
+                <pre id="outputBox">
+No data yet...
+                </pre>
+
+            </div>
+
+            <!-- TABLE SECTION -->
+
+            <div class="table-section">
+
+                <h2>Top Appliances by Usage</h2>
+
+                <table>
+
+                    <tr>
+
+                        <th>Appliance</th>
+
+                        <th>Power</th>
+
+                        <th>Hours</th>
+
+                        <th>Status</th>
+
+                    </tr>
+
+                    <tbody id="applianceTable">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <div class="table-section cost-section">
+
+                <h2>Cost Breakdown</h2>
+
+                <div class="cost-summary">
+
+                    <div>
+                        <span>Daily Cost</span>
+                        <strong id="costDailyTotal">Rs 0.00</strong>
+                    </div>
+
+                    <div>
+                        <span>Monthly Cost</span>
+                        <strong id="costMonthlyTotal">Rs 0.00</strong>
+                    </div>
+
+                    <div>
+                        <span>Rate Used</span>
+                        <strong>Rs 8 / kWh</strong>
+                    </div>
+
+                </div>
+
+                <table>
+
+                    <tr>
+
+                        <th>Appliance</th>
+
+                        <th>Daily Cost</th>
+
+                        <th>Monthly Cost</th>
+
+                        <th>Share</th>
+
+                    </tr>
+
+                    <tbody id="costTable">
+
+                        <tr>
+                            <td colspan="4">Add appliances to see cost details.</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+        <!-- ========================= -->
+        <!-- ANALYTICS SECTION -->
+        <!-- ========================= -->
+
+        <div id="analyticsSection"
+             style="display:none;">
+
+            <div class="middle-section analytics-layout">
+
+                <!-- GRAPH -->
+
+                <div class="graph-section">
+
+                    <div class="section-header">
+
+                        <h2>Energy Consumption Analysis</h2>
+
+                    </div>
+
+                    <div class="bars"
+                         id="graphBars">
+
+                    </div>
+
+                </div>
+
+                <div class="output-section">
+
+    <h2>AI Analytics</h2>
+
+    <div id="aiAnalytics">
+
+    </div>
+
+</div>
+
+                <!-- ALERTS -->
+
+                <div class="alerts">
+
+                    <h2>Alerts</h2>
+
+                    <div id="analyticsAlert"
+                         class="alert low">
+                        Run an analysis to see the current usage alert.
+                    </div>
+
+                    <!--
+                    <div class="alert high">
+
+                        🔴 High usage appliances detected
+
+                    </div>
+
+                    <div class="alert medium">
+
+                        🟡 Moderate energy consumption
+
+                    </div>
+
+                    <div class="alert low">
+
+                        🟢 Efficient appliance usage
+
+                    </div>
+                    -->
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ========================= -->
+        <!-- SUGGESTIONS SECTION -->
+        <!-- ========================= -->
+
+        <div id="suggestionsSection"
+             style="display:none;">
+
+            <div class="output-section">
+
+                <h2>Energy Saving Suggestions</h2>
+
+                <div id="suggestionBox">
+
+                    <p>
+                        Add appliances and calculate
+                        energy to view suggestions.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="output-section targets-panel">
+
+                <div class="targets-header">
+
+                    <div>
+
+                        <h2>Targets & Goal Tracker</h2>
+
+                        <p>Track practical monthly savings targets from your current appliance usage.</p>
+
+                    </div>
+
+                    <div class="target-badge">
+                        Goal: under 8 kWh/day
+                    </div>
+
+                </div>
+
+                <div id="targetsPanel">
+
+                    <div class="target-empty">
+                        Calculate energy to generate personalized targets and cost comparisons.
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- JAVASCRIPT -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
