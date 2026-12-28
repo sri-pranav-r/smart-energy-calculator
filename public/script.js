@@ -38,8 +38,6 @@ async function getCoordinates(city)
     const data =
     await response.json();
     
-    console.log("STEP 1");
-    console.log(data);
     
 
     return {
@@ -87,17 +85,22 @@ async function buildWeatherDiffs(city)
     const currentMonth =
     new Date().getMonth() + 1;
 
-    let nextMonth =
-    currentMonth + 1;
+    // After December comes January of the following year
+    const nextMonth =
+    currentMonth % 12 + 1;
 
-    if(nextMonth > 12)
-        nextMonth = 1;
+    const nextMonthYearOffset =
+    currentMonth === 12 ? 1 : 0;
+
+    // The last five complete years
+    const lastYear =
+    new Date().getFullYear() - 1;
 
     let weatherDiffs = [];
 
     for(
-        let year = 2021;
-        year <= 2025;
+        let year = lastYear - 4;
+        year <= lastYear;
         year++
     )
     {
@@ -113,7 +116,7 @@ async function buildWeatherDiffs(city)
         await getMonthlyAverage(
             coords.lat,
             coords.lon,
-            year,
+            year + nextMonthYearOffset,
             nextMonth
         );
 
@@ -127,46 +130,15 @@ async function buildWeatherDiffs(city)
     return weatherDiffs;
 }
 let appliances = [];
-const sensitivity = {
 
-    ac: 0.05,
-
-    cooler: 0.04,
-
-    fan: 0.02,
-
-    fridge: 0.01,
-
-    geyser: -0.03,
-
-    tv: 0,
-
-    lights: 0,
-
-    laptop: 0,
-
-    desktop: 0,
-
-    washingmachine: 0,
-
-    microwave: 0,
-
-    induction: 0,
-
-    mixer: 0,
-
-    waterpurifier: 0,
-
-    router: 0,
-
-    charger: 0,
-
-    dishwasher: 0,
-
-    pump: 0,
-
-    iron: 0
-};
+// Custom appliance names are typed by the user, so escape them before they go into HTML
+function escapeHtml(text)
+{
+    return String(text).replace(
+        /[&<>"']/g,
+        char => `&#${char.charCodeAt(0)};`
+    );
+}
 
 let suggestions = "";
 
@@ -428,7 +400,7 @@ function getSelectedAppliance()
     {
         return {
             code: customName.toLowerCase().replace(/\s+/g, ""),
-            displayName: customName
+            displayName: escapeHtml(customName)
         };
     }
 
@@ -579,7 +551,7 @@ if(energy > 10)
     <div class="alert high">
     ⚠ AI ALERT:
     Abnormally high energy usage detected
-    in ${name}
+    in ${displayName}
     </div>
     `;
 }
@@ -620,7 +592,6 @@ else if(status === "CRITICAL")
     document.getElementById("hours").value = "";
     document.getElementById("customName").value = "";
 
-    console.log(appliances);
 }
 function updateGraph()
 {
@@ -760,7 +731,7 @@ function renderAnalyticsAlert(total, highestAppliance)
     alertBox.className =
     `alert ${level}`;
 
-    alertBox.textContent =
+    alertBox.innerHTML =
     message;
 }
 
@@ -839,14 +810,14 @@ if(weatherDiffs.length === 0)
 
     setAiStatus(
         "Weather data unavailable",
-        "âš ï¸"
+        "⚠️"
     );
     return;
 }
 
 const response =
 await fetch(
-"http://localhost:3000/calculate",
+"/calculate",
 {
     method: "POST",
 
@@ -870,16 +841,24 @@ await fetch(
 });
 
     const data = await response.json();
-    console.log(data);
+
+    if(!response.ok)
+    {
+        showFormMessage(data.error, "error");
+
+        setAiStatus(
+            "Calculation failed",
+            "⚠️"
+        );
+        return;
+    }
 
     document.getElementById(
         "outputBox"
     ).innerText = data.result;
-    console.log("STEP 2");
 
     updateGraph();
     updateCostBreakdown();
-    console.log("STEP 3");
 
     // Dashboard updates
 
@@ -951,11 +930,6 @@ ${efficiency}
         highestAppliance
     );
 
- `
-
-
-`;
-console.log("STEP 4");
 
 // OPTIMIZATION LOGIC
 
@@ -1063,7 +1037,6 @@ appliances.forEach(app => {
         `;
     }
 });
-console.log("STEP 5");
 document.getElementById(
 "suggestionBox"
 ).innerHTML =

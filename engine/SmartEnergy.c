@@ -2,6 +2,8 @@
 #include <stdlib.h>
 #include <string.h>
 
+#define MAX_YEARS 10
+
 double predictDifference(double years[], double diffs[], int n)
 {
     double sumX = 0;
@@ -34,7 +36,8 @@ double predictDifference(double years[], double diffs[], int n)
         m * sumX
     ) / n;
 
-    return (m * 2026) + b;
+    /* The history is oldest first; predict the year after the last one. */
+    return (m * (years[n - 1] + 1)) + b;
 }
 
 int main()
@@ -50,49 +53,80 @@ int main()
         return 1;
     }
 
-    out = fopen("output.txt", "w");
-
     double currentTemp;
 
     char word[100];
 
-    fscanf(
-        fp,
-        "%s %lf",
-        word,
-        &currentTemp
-    );
+    if(
+        fscanf(
+            fp,
+            "%99s %lf",
+            word,
+            &currentTemp
+        ) != 2
+        ||
+        fscanf(
+            fp,
+            "%99s",
+            word
+        ) != 1
+    )
+    {
+        printf("Input file is incomplete");
+        fclose(fp);
+        return 1;
+    }
 
-    fscanf(
-        fp,
-        "%s",
-        word
-    );
-
-    double years[10];
-    double diffs[10];
+    double years[MAX_YEARS];
+    double diffs[MAX_YEARS];
 
     int diffCount = 0;
 
     while(1)
     {
-        fscanf(fp, "%s", word);
+        if(fscanf(fp, "%99s", word) != 1)
+        {
+            printf("Input file has no appliance list");
+            fclose(fp);
+            return 1;
+        }
 
         if(strcmp(word, "APPLIANCES") == 0)
         {
             break;
         }
 
+        if(diffCount == MAX_YEARS)
+        {
+            printf("Too many years of weather history");
+            fclose(fp);
+            return 1;
+        }
+
         years[diffCount] =
         atof(word);
 
-        fscanf(
-            fp,
-            "%lf",
-            &diffs[diffCount]
-        );
+        if(
+            fscanf(
+                fp,
+                "%lf",
+                &diffs[diffCount]
+            ) != 1
+        )
+        {
+            printf("Weather history is incomplete");
+            fclose(fp);
+            return 1;
+        }
 
         diffCount++;
+    }
+
+    if(diffCount < 2)
+    {
+        printf("At least two years of weather history are needed");
+        fclose(fp);
+        return 1;
     }
 
     double predictedDiff =
@@ -117,7 +151,7 @@ int main()
     while(
         fscanf(
             fp,
-            "%s %lf %lf",
+            "%49s %lf %lf",
             name,
             &power,
             &hours
@@ -194,6 +228,15 @@ int main()
 
     double bill =
     monthlyEnergy * 8;
+
+    out = fopen("output.txt", "w");
+
+    if(out == NULL)
+    {
+        printf("Cannot create the output file");
+        fclose(fp);
+        return 1;
+    }
 
     double efficiency;
 

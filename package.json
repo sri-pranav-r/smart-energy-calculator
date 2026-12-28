@@ -1,24 +1,19 @@
 {
-    "name":  "smart-energy-calculator",
-    "version":  "1.0.0",
-    "description":  "A smart energy calculator web app with appliance usage analysis and weather-based prediction.",
-    "main":  "server.js",
-    "scripts":  {
-                    "start":  "node server.js",
-                    "build:c":  "gcc SmartEnergy.c -o SmartEnergy.exe"
-                },
-    "keywords":  [
-                     "energy",
-                     "calculator",
-                     "weather",
-                     "open-meteo",
-                     "c",
-                     "express"
-                 ],
-    "author":  "",
-    "license":  "MIT",
-    "dependencies":  {
-                         "cors":  "^2.8.6",
-                         "express":  "^5.2.1"
-                     }
+  "name": "smart-energy-calculator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Estimates appliance energy use and electricity cost, adjusted for the weather.",
+  "main": "server.js",
+  "scripts": {
+    "build": "node engine/build.js",
+    "start": "node server.js",
+    "test": "node --test tests/calculate.test.js"
+  },
+  "keywords": ["energy", "calculator", "weather", "open-meteo", "c", "express"],
+  "author": "R Sri Pranav",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "express": "^5.2.1"
+  }
 }

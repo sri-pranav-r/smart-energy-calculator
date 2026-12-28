@@ -1,15 +1,17 @@
 node_modules/
-.vscode/
-.DS_Store
-Thumbs.db
-input.txt
-output.txt
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
+
+# The compiled engine (npm run build)
+engine/SmartEnergy
+*.exe
+
+# Secrets
 .env
 .env.*
 !.env.example
-*.exe
-!SmartEnergy.exe
+
+# Logs, editors and operating systems
+*.log
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
